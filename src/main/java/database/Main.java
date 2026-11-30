@@ -1,9 +1,6 @@
 package database;
 
-import java.sql.Connection;
-import java.sql.DriverManager;
-import java.sql.PreparedStatement;
-import java.sql.SQLException;
+import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -38,8 +35,37 @@ public class Main {
                     }
                 }
             }
+            //insert new actor
+            insertActor(conn);
+
+
         } catch (SQLException e) {
             System.out.println("Error: " + e.getMessage());
+        }
+    }
+
+    public static void insertActor(Connection conn) throws SQLException {
+        var prevAutoCommitStatus = conn.getAutoCommit();
+        conn.setAutoCommit(false);  //Handle transactions manually
+
+        String first_name = IO.readln("First name of new actor: ");
+        String last_name = IO.readln("Last name of new actor: ");
+        String sql = "insert into actor(first_name, last_name) value(?,?)";
+        try (var statement = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
+            statement.setString(1, first_name);
+            statement.setString(2, last_name);
+            int count = statement.executeUpdate();
+            conn.commit();
+            System.out.println("Inserted " + count + " row(s).");
+
+            try (ResultSet keys = statement.getGeneratedKeys()) {
+                if (keys.next())
+                    System.out.println("Generated actor_id: " + keys.getInt(1));
+            }
+        } catch (SQLException e) {
+            conn.rollback();
+        } finally {
+            conn.setAutoCommit(prevAutoCommitStatus);
         }
     }
 }

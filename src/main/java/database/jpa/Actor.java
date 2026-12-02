@@ -13,15 +13,23 @@ public class Actor {
     @Column(name = "actor_id", columnDefinition = "smallint UNSIGNED not null")
     private Integer id;
 
-    @Column(name = "first_name", nullable = false, length = 45)
+    @Column(name = "first_name")
     private String firstName;
 
-    @Column(name = "last_name", nullable = false, length = 45)
+    @Column(name = "last_name")
     private String lastName;
 
     @ColumnDefault("CURRENT_TIMESTAMP")
-    @Column(name = "last_update", nullable = false)
+    @Column(name = "last_update", insertable = false, updatable = false)
     private LocalDateTime lastUpdate;
+
+    public Actor(){}
+
+    public Actor(int id, String firstName, String lastName) {
+        this.id = id;
+        this.firstName = firstName;
+        this.lastName = lastName;
+    }
 
     public Integer getId() {
         return id;

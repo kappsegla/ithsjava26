@@ -27,5 +27,34 @@ public class ActorRepository {
         }
     }
 
+    public Actor insert(Actor actor) {
+        try (var em = emf.createEntityManager()) {
+            var tx = em.getTransaction();
+            tx.begin();
+
+            em.persist(actor);
+
+            tx.commit();
+
+            em.refresh(actor);
+
+            return actor;
+        }
+    }
+
+    public Actor update(Actor actor){
+        try (var em = emf.createEntityManager()) {
+            var tx = em.getTransaction();
+            tx.begin();
+
+            Actor managed = em.merge(actor);
+
+            tx.commit();
+
+            return actor;
+        }
+    }
+
+
 
 }

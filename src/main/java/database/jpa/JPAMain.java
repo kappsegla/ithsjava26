@@ -12,6 +12,9 @@ public class JPAMain {
 
         PersistenceConfiguration config = new PersistenceConfiguration("mysql")
                 .managedClass(Actor.class)
+                .property("hibernate.show_sql", "true")
+                .property("hibernate.format_sql", "true")
+                .property("hibernate.highlight_sql","true")
                 .property("jakarta.persistence.jdbc.url", System.getenv("MYSQL_URL"))
                 .property("jakarta.persistence.jdbc.user", System.getenv("MYSQL_USER"))
                 .property("jakarta.persistence.jdbc.password", System.getenv("MYSQL_PASS"));
@@ -20,16 +23,32 @@ public class JPAMain {
         try (EntityManagerFactory emf = Persistence.createEntityManagerFactory(config);
              EntityManager em = emf.createEntityManager()) {
 
-            //Find one actor by id
             var ar = new ActorRepository(emf);
-            var actor = ar.findById(1);
+
+            //Update actor 203
+            Actor actor203 = new Actor(203,"Donald", "Duck");
+            ar.update(actor203);
+
+            //Find one actor by id
+            var actor = ar.findById(203);
             System.out.println("Actor with id: " + actor.getId() + " has name " +
-                    actor.getFirstName() + " " + actor.getLastName());
+                    actor.getFirstName() + " " + actor.getLastName() +
+                    " " + actor.getLastUpdate());
 
             //Find many actors
             var actors = ar.findAll(10);
-
             actors.forEach(System.out::println);
+
+            //Insert a new actor into the database
+            var newActor = new Actor();
+            newActor.setFirstName("Kalle");
+            newActor.setLastName("Anka");
+
+            var actor2 = ar.insert(newActor);
+            System.out.println(actor2);
+
+
+
         }
     }
 }

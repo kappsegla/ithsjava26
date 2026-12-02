@@ -21,14 +21,13 @@ public class JPAMain {
              EntityManager em = emf.createEntityManager()) {
 
             //Find one actor by id
-            var actor = em.find(Actor.class, 1);
+            var ar = new ActorRepository(emf);
+            var actor = ar.findById(1);
             System.out.println("Actor with id: " + actor.getId() + " has name " +
                     actor.getFirstName() + " " + actor.getLastName());
 
-            //Find many actors, query is defined using JPQL
-            var actors = em.createQuery("select a from Actor a", Actor.class)
-                    .setMaxResults(10)
-                    .getResultList();
+            //Find many actors
+            var actors = ar.findAll(10);
 
             actors.forEach(System.out::println);
         }

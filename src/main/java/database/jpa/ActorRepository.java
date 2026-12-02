@@ -42,7 +42,7 @@ public class ActorRepository {
         }
     }
 
-    public Actor update(Actor actor){
+    public Actor update(Actor actor) {
         try (var em = emf.createEntityManager()) {
             var tx = em.getTransaction();
             tx.begin();
@@ -55,6 +55,20 @@ public class ActorRepository {
         }
     }
 
+    public Actor updateFirstName(int id, String newName) {
+        try (var em = emf.createEntityManager()) {
+            var tx = em.getTransaction();
+            tx.begin();
+
+            Actor actor = em.find(Actor.class, id);
+            if (actor != null)
+                actor.setFirstName(newName);
+
+            tx.commit();
+
+            return actor;
+        }
+    }
 
 
 }

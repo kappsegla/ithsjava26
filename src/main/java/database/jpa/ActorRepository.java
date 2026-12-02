@@ -1,8 +1,10 @@
 package database.jpa;
 
+import jakarta.persistence.EntityManager;
 import jakarta.persistence.EntityManagerFactory;
 
 import java.util.List;
+import java.util.function.Consumer;
 
 public class ActorRepository {
 
@@ -70,5 +72,27 @@ public class ActorRepository {
         }
     }
 
+    public void remove(int id){
+        inTransaction(em->  {
+            var actor = em.find(Actor.class, id);
+            if( actor != null)
+                em.remove(actor);
+        });
+    }
 
+    public void inTransaction(Consumer<EntityManager> work) {
+        try (EntityManager em = emf.createEntityManager()) {
+            var tx = em.getTransaction();
+            try {
+                tx.begin();
+
+                work.accept(em);
+
+                tx.commit();
+            } catch (Exception e) {
+                if (!tx.isActive())
+                    tx.rollback();
+            }
+        }
+    }
 }

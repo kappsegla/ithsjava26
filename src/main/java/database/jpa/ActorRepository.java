@@ -5,6 +5,7 @@ import jakarta.persistence.EntityManagerFactory;
 
 import java.util.List;
 import java.util.function.Consumer;
+import java.util.function.Function;
 
 public class ActorRepository {
 
@@ -45,17 +46,9 @@ public class ActorRepository {
     }
 
     public Actor update(Actor actor) {
-        try (var em = emf.createEntityManager()) {
-            var tx = em.getTransaction();
-            tx.begin();
-
-            Actor managed = em.merge(actor);
-
-            tx.commit();
-
-            return actor;
-        }
+        return inTransaction(em -> em.merge(actor));
     }
+
 
     public Actor updateFirstName(int id, String newName) {
         try (var em = emf.createEntityManager()) {
@@ -72,15 +65,15 @@ public class ActorRepository {
         }
     }
 
-    public void remove(int id){
-        inTransaction(em->  {
+    public void remove(int id) {
+        inTransactionVoid(em -> {
             var actor = em.find(Actor.class, id);
-            if( actor != null)
+            if (actor != null)
                 em.remove(actor);
         });
     }
 
-    public void inTransaction(Consumer<EntityManager> work) {
+    public void inTransactionVoid(Consumer<EntityManager> work) {
         try (EntityManager em = emf.createEntityManager()) {
             var tx = em.getTransaction();
             try {
@@ -92,6 +85,25 @@ public class ActorRepository {
             } catch (Exception e) {
                 if (!tx.isActive())
                     tx.rollback();
+                throw e;
+            }
+        }
+    }
+
+    public Actor inTransaction(Function<EntityManager, Actor> work) {
+        try (EntityManager em = emf.createEntityManager()) {
+            var tx = em.getTransaction();
+            try {
+                tx.begin();
+
+                Actor result = work.apply(em);
+
+                tx.commit();
+                return result;
+            } catch (Exception e) {
+                if (!tx.isActive())
+                    tx.rollback();
+                throw e;
             }
         }
     }

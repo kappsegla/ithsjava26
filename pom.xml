@@ -42,6 +42,11 @@
             <version>26.10.0</version>
             <scope>runtime</scope>
         </dependency>
+        <dependency>
+            <groupId>org.hibernate.orm</groupId>
+            <artifactId>hibernate-core</artifactId>
+            <version>7.4.17.Final</version>
+        </dependency>
     </dependencies>
 
     <build>

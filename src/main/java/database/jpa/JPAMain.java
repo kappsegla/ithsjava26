@@ -5,6 +5,11 @@ import jakarta.persistence.EntityManager;
 import jakarta.persistence.EntityManagerFactory;
 import jakarta.persistence.Persistence;
 import jakarta.persistence.PersistenceConfiguration;
+import jakarta.persistence.criteria.CriteriaBuilder;
+import jakarta.persistence.criteria.CriteriaQuery;
+import jakarta.persistence.criteria.Root;
+
+import java.util.List;
 
 public class JPAMain {
 
@@ -12,9 +17,9 @@ public class JPAMain {
 
         PersistenceConfiguration config = new PersistenceConfiguration("mysql")
                 .managedClass(Actor.class)
-                .property("jakarta.persistence.jdbc.url",System.getenv("MYSQL_URL"))
-                .property("jakarta.persistence.jdbc.user",System.getenv("MYSQL_USER"))
-                .property("jakarta.persistence.jdbc.password",System.getenv("MYSQL_PASS"));
+                .property("jakarta.persistence.jdbc.url", System.getenv("MYSQL_URL"))
+                .property("jakarta.persistence.jdbc.user", System.getenv("MYSQL_USER"))
+                .property("jakarta.persistence.jdbc.password", System.getenv("MYSQL_PASS"));
 
 
         try (EntityManagerFactory emf = Persistence.createEntityManagerFactory(config);
@@ -25,9 +30,12 @@ public class JPAMain {
             System.out.println("Actor with id: " + actor.getId() + " has name " +
                     actor.getFirstName() + " " + actor.getLastName());
 
-            //Find many actors
+            //Find many actors, query is defined using JPQL
+            var actors = em.createQuery("select a from Actor a", Actor.class)
+                    .setMaxResults(10)
+                    .getResultList();
 
-
+            actors.forEach(System.out::println);
         }
     }
 }

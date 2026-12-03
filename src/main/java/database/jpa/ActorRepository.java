@@ -90,13 +90,13 @@ public class ActorRepository {
         }
     }
 
-    public Actor inTransaction(Function<EntityManager, Actor> work) {
+    public <T> T inTransaction(Function<EntityManager, T> work) {
         try (EntityManager em = emf.createEntityManager()) {
             var tx = em.getTransaction();
             try {
                 tx.begin();
 
-                Actor result = work.apply(em);
+                T result = work.apply(em);
 
                 tx.commit();
                 return result;

@@ -2,6 +2,9 @@ package database.manytomany;
 
 import jakarta.persistence.*;
 
+import java.util.ArrayList;
+import java.util.List;
+
 @Entity
 public class Member {
     @Id
@@ -10,9 +13,8 @@ public class Member {
 
     private String name;
 
-    @ManyToOne
-    @JoinColumn(name = "organization_id")
-    private Organization organization;
+    @ManyToMany(mappedBy = "members")
+    private List<Organization> organizations = new ArrayList<>();
 
     public Integer getId() {
         return id;
@@ -30,11 +32,11 @@ public class Member {
         this.name = name;
     }
 
-    public Organization getOrganization() {
-        return organization;
+    public List<Organization> getOrganizations() {
+        return organizations;
     }
 
-    public void setOrganization(Organization organization) {
-        this.organization = organization;
+    public void setOrganizations(List<Organization> organizations) {
+        this.organizations = organizations;
     }
 }

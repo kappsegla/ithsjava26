@@ -21,8 +21,11 @@ public class ManyToManyMain {
         try (EntityManagerFactory emf = Persistence.createEntityManagerFactory(config);
              EntityManager em = emf.createEntityManager()) {
 
+            em.getTransaction().begin();
 
 
+
+            em.getTransaction().commit();
         }
     }
 }

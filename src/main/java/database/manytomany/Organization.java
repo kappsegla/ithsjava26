@@ -15,7 +15,7 @@ public class Organization {
 
     private String name;
 
-    @OneToMany(mappedBy = "organization", cascade = CascadeType.ALL)
+    @ManyToMany
     private List<Member> members = new ArrayList<>();
 
     public Integer getId() {
@@ -42,8 +42,4 @@ public class Organization {
         this.members = members;
     }
 
-    public void addMember(Member member){
-        this.members.add(member);
-        member.setOrganization(this);
-    }
 }

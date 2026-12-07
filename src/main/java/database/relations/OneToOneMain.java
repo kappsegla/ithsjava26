@@ -1,6 +1,5 @@
 package database.relations;
 
-import database.jpa.Actor;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.EntityManagerFactory;
 import jakarta.persistence.Persistence;
@@ -23,7 +22,23 @@ public class OneToOneMain {
         try (EntityManagerFactory emf = Persistence.createEntityManagerFactory(config);
              EntityManager em = emf.createEntityManager()) {
 
+            //Spara User och Profile
+//            em.getTransaction().begin();
+//                User user = new User();
+//                user.setUserName("martin");
+//                Profile profile = new Profile();
+//                profile.setBio("Java coder from Sweden");
+//                user.setProfile(profile);
+//                profile.setUser(user);
+//
+//                em.persist(profile);
+//                em.persist(user);
+//            em.getTransaction().commit();
 
+            //Läsa User och Profile
+            User user1 = em.find(User.class, 1);
+            IO.println(user1.getId() + " " + user1.getUserName() +
+                    " " + user1.getProfile().getBio() );
 
 
         }

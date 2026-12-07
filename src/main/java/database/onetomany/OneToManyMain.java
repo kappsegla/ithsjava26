@@ -23,8 +23,21 @@ public class OneToManyMain {
         try (EntityManagerFactory emf = Persistence.createEntityManagerFactory(config);
              EntityManager em = emf.createEntityManager()) {
 
+             em.getTransaction().begin();
+             Organization org1 = new Organization();
+             org1.setName("Smålands slalomklubb");
 
+             Member member1 = new Member();
+             member1.setName("Anna");
+             Member member2 = new Member();
+             member2.setName("Mats");
 
+             org1.addMember(member1);
+             org1.addMember(member2);
+
+             em.persist(org1);
+
+             em.getTransaction().commit();
         }
     }
 }

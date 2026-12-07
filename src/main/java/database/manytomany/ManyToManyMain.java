@@ -1,9 +1,9 @@
 package database.manytomany;
 
-import jakarta.persistence.*;
-
-import java.util.List;
-import java.util.Map;
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.EntityManagerFactory;
+import jakarta.persistence.Persistence;
+import jakarta.persistence.PersistenceConfiguration;
 
 public class ManyToManyMain {
     static void main(String[] args) {
@@ -22,8 +22,23 @@ public class ManyToManyMain {
              EntityManager em = emf.createEntityManager()) {
 
             em.getTransaction().begin();
+            Member member1 = new Member();
+            member1.setName("Kalle");
+            Member member2 = new Member();
+            member2.setName("Anna");
+            em.persist(member1);
+            em.persist(member2);
 
+            Organization org1 = new Organization();
+            org1.setName("Skånes löpare");
+            em.persist(org1);
+            Organization org2 = new Organization();
+            org2.setName("Smålands slalomklubb");
+            em.persist(org2);
 
+            org1.addMember(member1);
+            org2.addMember(member1);
+            org2.addMember(member2);
 
             em.getTransaction().commit();
         }

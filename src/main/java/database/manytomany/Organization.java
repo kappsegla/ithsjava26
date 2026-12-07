@@ -42,4 +42,8 @@ public class Organization {
         this.members = members;
     }
 
+    public void addMember(Member member){
+        members.add(member);
+        member.getOrganizations().add(this);
+    }
 }

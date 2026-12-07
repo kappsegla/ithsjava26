@@ -2,6 +2,7 @@ package database.onetomany;
 
 import jakarta.persistence.*;
 
+import java.util.List;
 import java.util.Map;
 
 public class OneToManyMain {
@@ -28,12 +29,34 @@ public class OneToManyMain {
 
             //Read organization and all its members
             //readUsingNamedEntityGraph(em);
-            Organization organization = em.find(Organization.class, 2);
-            IO.println("Org: " + organization.getName());
-            for (var m : organization.getMembers()) {
-                IO.println("Member: " + m.getName());
-            }
+            //readUsingDynamicEntityGraph(em);
+            readUsingJoinFetch(em);
 
+        }
+    }
+
+    private static void readUsingJoinFetch(EntityManager em) {
+        List<Organization> organizations = em.createQuery(
+                "select o from Organization o join fetch o.members",
+                Organization.class).getResultList();
+        for (var o : organizations) {
+            IO.println("Org: " + o.getName());
+            for (var m : o.getMembers()) {
+                IO.println("  Member: " + m.getName());
+            }
+            IO.println("=======");
+        }
+    }
+
+    private static void readUsingDynamicEntityGraph(EntityManager em) {
+        EntityGraph<Organization> graph = em.createEntityGraph(Organization.class);
+        graph.addAttributeNode("members");
+
+        Organization organization = em.find(Organization.class, 2,
+                Map.of("jakarta.persistence.fetchgraph", graph));
+        IO.println("Org: " + organization.getName());
+        for (var m : organization.getMembers()) {
+            IO.println("Member: " + m.getName());
         }
     }
 

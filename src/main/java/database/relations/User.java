@@ -11,7 +11,7 @@ public class User {
 
     private String userName;
 
-    @OneToOne
+    @OneToOne(cascade = {CascadeType.REMOVE, CascadeType.PERSIST})
     @JoinColumn(name = "profile_id", referencedColumnName = "id")
     private Profile profile;
 

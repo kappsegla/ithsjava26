@@ -7,6 +7,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 @Entity
+@NamedEntityGraph(name="Organization.withMembers",
+        attributeNodes = @NamedAttributeNode("members") )
 public class Organization {
 
     @Id

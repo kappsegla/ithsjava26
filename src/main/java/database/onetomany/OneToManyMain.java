@@ -1,14 +1,11 @@
 package database.onetomany;
 
-import database.relations.Profile;
-import database.relations.User;
-import jakarta.persistence.EntityManager;
-import jakarta.persistence.EntityManagerFactory;
-import jakarta.persistence.Persistence;
-import jakarta.persistence.PersistenceConfiguration;
+import jakarta.persistence.*;
+
+import java.util.Map;
 
 public class OneToManyMain {
-    static void main() {
+    static void main(String[] args) {
         PersistenceConfiguration config = new PersistenceConfiguration("mysql")
                 .managedClass(Organization.class)
                 .managedClass(Member.class)
@@ -23,21 +20,48 @@ public class OneToManyMain {
         try (EntityManagerFactory emf = Persistence.createEntityManagerFactory(config);
              EntityManager em = emf.createEntityManager()) {
 
-             em.getTransaction().begin();
-             Organization org1 = new Organization();
-             org1.setName("Smålands slalomklubb");
+            //addOrganizationAndMembers(em);
+            //Read member and its organization
+//            Member member = em.find(Member.class, 5);
+//            IO.println("Member name: " + member.getName());
+//            IO.println("Organization: " + member.getOrganization().getName());
 
-             Member member1 = new Member();
-             member1.setName("Anna");
-             Member member2 = new Member();
-             member2.setName("Mats");
+            //Read organization and all its members
+            //readUsingNamedEntityGraph(em);
+            Organization organization = em.find(Organization.class, 2);
+            IO.println("Org: " + organization.getName());
+            for (var m : organization.getMembers()) {
+                IO.println("Member: " + m.getName());
+            }
 
-             org1.addMember(member1);
-             org1.addMember(member2);
-
-             em.persist(org1);
-
-             em.getTransaction().commit();
         }
+    }
+
+    private static void readUsingNamedEntityGraph(EntityManager em) {
+        EntityGraph<?> graph = em.getEntityGraph("Organization.withMembers");
+        Organization organization = em.find(Organization.class, 2,
+                Map.of("jakarta.persistence.fetchgraph", graph));
+        IO.println("Org: " + organization.getName());
+        for (var m : organization.getMembers()) {
+            IO.println("Member: " + m.getName());
+        }
+    }
+
+    private static void addOrganizationAndMembers(EntityManager em) {
+        em.getTransaction().begin();
+        Organization org1 = new Organization();
+        org1.setName("Smålands slalomklubb");
+
+        Member member1 = new Member();
+        member1.setName("Anna");
+        Member member2 = new Member();
+        member2.setName("Mats");
+
+        org1.addMember(member1);
+        org1.addMember(member2);
+
+        em.persist(org1);
+
+        em.getTransaction().commit();
     }
 }

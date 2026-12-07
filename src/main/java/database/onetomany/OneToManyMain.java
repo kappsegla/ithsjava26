@@ -30,7 +30,17 @@ public class OneToManyMain {
             //Read organization and all its members
             //readUsingNamedEntityGraph(em);
             //readUsingDynamicEntityGraph(em);
-            readUsingJoinFetch(em);
+            //readUsingJoinFetch(em);
+            List<Organization> organizations = em.createQuery(
+                    "select o from Organization o",
+                    Organization.class).getResultList();
+            for (var o : organizations) {
+                IO.println("Org: " + o.getName());
+                for (var m : o.getMembers()) {
+                    IO.println("  Member: " + m.getName());
+                }
+                IO.println("=======");
+            }
 
         }
     }

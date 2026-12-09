@@ -6,6 +6,9 @@ import com.mongodb.client.model.Filters;
 
 import java.util.stream.StreamSupport;
 
+//Run in docker with
+//docker run -p 27017:27017 --name atlas-local -d mongodb/mongodb-atlas-local
+
 public class Main {
     static void main() {
 

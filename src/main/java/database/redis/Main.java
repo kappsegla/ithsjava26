@@ -2,6 +2,9 @@ package database.redis;
 
 import redis.clients.jedis.RedisClient;
 
+//Run in docker with
+//docker run -p 6379:6379 --name redis -d redis
+
 public class Main {
     static void main() {
         long count = 0;

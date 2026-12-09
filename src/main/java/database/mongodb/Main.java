@@ -2,10 +2,8 @@ package database.mongodb;
 
 import com.mongodb.client.MongoClient;
 import com.mongodb.client.MongoClients;
-import com.mongodb.client.MongoIterable;
 import com.mongodb.client.model.Filters;
 
-import java.util.stream.Stream;
 import java.util.stream.StreamSupport;
 
 public class Main {

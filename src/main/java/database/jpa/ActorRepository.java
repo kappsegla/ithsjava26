@@ -83,7 +83,7 @@ public class ActorRepository {
 
                 tx.commit();
             } catch (Exception e) {
-                if (!tx.isActive())
+                if (tx.isActive())
                     tx.rollback();
                 throw e;
             }
@@ -101,7 +101,7 @@ public class ActorRepository {
                 tx.commit();
                 return result;
             } catch (Exception e) {
-                if (!tx.isActive())
+                if (tx.isActive())
                     tx.rollback();
                 throw e;
             }

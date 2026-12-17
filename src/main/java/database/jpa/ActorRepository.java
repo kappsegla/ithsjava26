@@ -9,7 +9,7 @@ import java.util.function.Function;
 
 public class ActorRepository {
 
-    private EntityManagerFactory emf;
+    private final EntityManagerFactory emf;
 
     public ActorRepository(EntityManagerFactory emf) {
         this.emf = emf;
